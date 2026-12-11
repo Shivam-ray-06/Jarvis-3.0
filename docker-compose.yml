@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  jarvis:
+    build: .
+    container_name: jarvis_app
+    environment:
+      - LLM_PROVIDER=ollama
+      - OLLAMA_HOST=http://ollama:11434
+      - PRIMARY_MODEL=llama3
+      - TTS_ENABLED=false
+    volumes:
+      - ./jarvis_memory:/app/jarvis_memory
+    depends_on:
+      - ollama
+    stdin_open: true
+    tty: true
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: jarvis_ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+
+volumes:
+  ollama_data:
